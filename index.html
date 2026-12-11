@@ -1,0 +1,906 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+
+    <title>KATHIRAVAN.V | Full Stack Developer &amp; Creative Web Portfolio</title>
+    <meta
+      name="description"
+      content="Portfolio of KATHIRAVAN V — Full Stack Developer crafting bold visuals, seamless digital experiences, and responsive web solutions."
+    />
+    <meta
+      name="keywords"
+      content="KATHIRAVAN V, Full Stack Developer, Frontend Developer, UI/UX Design, HTML5, CSS3, JavaScript, Angular, Bootstrap"
+    />
+    <meta name="author" content="KATHIRAVAN V" />
+
+    <link rel="icon" type="image/svg+xml" href="Image/favicon.svg" />
+    <link rel="shortcut icon" type="image/svg+xml" href="Image/favicon.svg" />
+    <link rel="apple-touch-icon" href="Image/favicon.svg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700&family=Lora:wght@400;500;600&family=Outfit:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <!-- Top Scroll Progress Indicator -->
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+    <!-- Interactive Cursor Spotlight Aura -->
+    <div class="cursor-aura" id="cursorAura" aria-hidden="true"></div>
+    <!-- Subtle Floating Ambient Particles Canvas -->
+    <canvas class="particle-canvas" id="particleCanvas" aria-hidden="true"></canvas>
+
+    <!-- Ambient Purple Glows -->
+    <div class="purple-glow glow-hero" aria-hidden="true"></div>
+    <div class="purple-glow glow-mid" aria-hidden="true"></div>
+
+    <!-- ===================================================================== -->
+    <!-- A. TOP NAVIGATION BAR                                                 -->
+    <!-- ===================================================================== -->
+    <header class="site-header" id="header">
+      <div class="container header-inner">
+        <a href="#hero" class="brand" aria-label="KATHIRAVAN.V Home">
+          <span class="brand-symbol-icon">
+            <img src="Image/favicon.svg" alt="" />
+          </span>
+          <span class="brand-title">KATHIRAVAN.V</span>
+        </a>
+
+        <nav class="nav-pill" aria-label="Main Navigation">
+          <a href="#hero" class="nav-item active" data-nav="hero">Home</a>
+          <a href="#about" class="nav-item" data-nav="about">About Me</a>
+          <a href="#services" class="nav-item" data-nav="services">Services</a>
+          <a href="#why-me" class="nav-item" data-nav="why-me">Why Me</a>
+          <a href="#work" class="nav-item" data-nav="work">Projects</a>
+          <a href="#process" class="nav-item" data-nav="process">Work Process</a>
+          <a href="#highlights" class="nav-item" data-nav="highlights">Highlights</a>
+        </nav>
+
+        <div class="header-right">
+          <a href="#contact" class="btn-magenta btn-nav-cta">
+            <span class="btn-circle-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </span>
+            <span>Contact Me</span>
+          </a>
+
+          <button
+            type="button"
+            class="mobile-toggle"
+            id="mobileToggle"
+            aria-label="Open menu"
+            aria-expanded="false"
+            aria-controls="mobileDrawer"
+          >
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+      <div class="drawer-inner">
+        <div class="drawer-top">
+          <span class="brand-title">KATHIRAVAN.V</span>
+          <button type="button" class="drawer-close" id="drawerClose" aria-label="Close menu">&times;</button>
+        </div>
+        <ul class="drawer-links">
+          <li><a href="#hero" class="drawer-link">Home</a></li>
+          <li><a href="#about" class="drawer-link">About Me</a></li>
+          <li><a href="#services" class="drawer-link">Services &amp; Skills</a></li>
+          <li><a href="#why-me" class="drawer-link">Why Choose Me</a></li>
+          <li><a href="#work" class="drawer-link">Projects</a></li>
+          <li><a href="#process" class="drawer-link">Work Process</a></li>
+          <li><a href="#highlights" class="drawer-link">Highlights</a></li>
+          <li><a href="#contact" class="drawer-link">Contact</a></li>
+        </ul>
+        <a href="#contact" class="btn-magenta drawer-cta">
+          <span class="btn-circle-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </span>
+          <span>Contact Me</span>
+        </a>
+      </div>
+    </div>
+
+    <main id="main-content">
+      <!-- =================================================================== -->
+      <!-- 1. HERO SECTION (Exact Overlapping Notched Layout)                  -->
+      <!-- =================================================================== -->
+      <section class="hero-section" id="hero">
+        <!-- Hidden SVG ClipPath for Smooth Stepped Bottom-Left Notch -->
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+          <defs>
+            <clipPath id="heroNotchClip" clipPathUnits="objectBoundingBox">
+              <path d="M 0,0.06 Q 0,0 0.06,0 L 0.94,0 Q 1,0 1,0.06 L 1,0.94 Q 1,1 0.94,1 L 0.28,1 Q 0.22,1 0.22,0.94 L 0.22,0.56 Q 0.22,0.50 0.16,0.50 L 0.06,0.50 Q 0,0.50 0,0.44 Z" />
+            </clipPath>
+          </defs>
+        </svg>
+
+        <div class="container hero-stage">
+          <!-- Right / Background Layer: Notched Deep Purple Box + Cutout + 3D Symbols -->
+          <div class="hero-visual reveal">
+            <div class="hero-frame-wrap">
+              <!-- Top-Left Hollow 3D Chrome-Glass Cross Symbol -->
+              <svg class="cross-3d cross-tl" viewBox="0 0 140 140" fill="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="chromeRimA" x1="12" y1="12" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#FFFFFF" />
+                    <stop offset="28%" stop-color="#E9D5FF" />
+                    <stop offset="55%" stop-color="#581C87" />
+                    <stop offset="82%" stop-color="#F5D0FE" />
+                    <stop offset="100%" stop-color="#9333EA" />
+                  </linearGradient>
+                  <linearGradient id="chromeInnerA" x1="28" y1="22" x2="112" y2="118" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="rgba(255,255,255,0.55)" />
+                    <stop offset="50%" stop-color="rgba(168,85,247,0.18)" />
+                    <stop offset="100%" stop-color="rgba(15,3,24,0.85)" />
+                  </linearGradient>
+                </defs>
+                <path
+                  d="M28 14 L50 36 C62 48 78 48 90 36 L112 14 L126 28 L104 50 C92 62 92 78 104 90 L126 112 L112 126 L90 104 C78 92 62 92 50 104 L28 126 L14 112 L36 90 C48 78 48 62 36 50 L14 28 Z"
+                  transform="translate(4, 6)"
+                  fill="rgba(20, 4, 34, 0.85)"
+                  stroke="rgba(192, 132, 252, 0.5)"
+                  stroke-width="2"
+                />
+                <path
+                  d="M28 14 L50 36 C62 48 78 48 90 36 L112 14 L126 28 L104 50 C92 62 92 78 104 90 L126 112 L112 126 L90 104 C78 92 62 92 50 104 L28 126 L14 112 L36 90 C48 78 48 62 36 50 L14 28 Z"
+                  fill="url(#chromeInnerA)"
+                  stroke="url(#chromeRimA)"
+                  stroke-width="3.5"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M32 28 L52 48 C63 58 77 58 88 48 L108 28 L112 32 L92 52 C82 63 82 77 92 88 L112 108 L108 112 L88 92 C77 82 63 82 52 92 L32 112 L28 108 L48 88 C58 77 58 63 48 52 L28 32 Z"
+                  fill="rgba(14, 3, 24, 0.65)"
+                  stroke="rgba(255, 255, 255, 0.25)"
+                  stroke-width="1"
+                />
+              </svg>
+
+              <div class="notched-portrait-box">
+                <div class="portrait-purple-bg" aria-hidden="true"></div>
+                <img
+                  src="Image/kathiravan-cutout.png"
+                  alt="KATHIRAVAN V — Full Stack Developer"
+                  class="hero-portrait-cutout"
+                  loading="eager"
+                />
+                <div class="portrait-bottom-fade" aria-hidden="true"></div>
+              </div>
+
+              <!-- Bottom-Right Hollow 3D Chrome-Glass Cross Symbol -->
+              <svg class="cross-3d cross-br" viewBox="0 0 140 140" fill="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="chromeRimB" x1="15" y1="15" x2="125" y2="125" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#FFFFFF" />
+                    <stop offset="32%" stop-color="#F0ABFC" />
+                    <stop offset="64%" stop-color="#6B21A8" />
+                    <stop offset="100%" stop-color="#FAF5FF" />
+                  </linearGradient>
+                </defs>
+                <path
+                  d="M28 14 L50 36 C62 48 78 48 90 36 L112 14 L126 28 L104 50 C92 62 92 78 104 90 L126 112 L112 126 L90 104 C78 92 62 92 50 104 L28 126 L14 112 L36 90 C48 78 48 62 36 50 L14 28 Z"
+                  transform="translate(4, 5)"
+                  fill="rgba(20, 4, 34, 0.85)"
+                  stroke="rgba(192, 132, 252, 0.45)"
+                  stroke-width="2"
+                />
+                <path
+                  d="M28 14 L50 36 C62 48 78 48 90 36 L112 14 L126 28 L104 50 C92 62 92 78 104 90 L126 112 L112 126 L90 104 C78 92 62 92 50 104 L28 126 L14 112 L36 90 C48 78 48 62 36 50 L14 28 Z"
+                  fill="rgba(28, 6, 44, 0.45)"
+                  stroke="url(#chromeRimB)"
+                  stroke-width="3.5"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M32 28 L52 48 C63 58 77 58 88 48 L108 28 L112 32 L92 52 C82 63 82 77 92 88 L112 108 L108 112 L88 92 C77 82 63 82 52 92 L32 112 L28 108 L48 88 C58 77 58 63 48 52 L28 32 Z"
+                  fill="rgba(14, 3, 24, 0.65)"
+                  stroke="rgba(255, 255, 255, 0.25)"
+                  stroke-width="1"
+                />
+              </svg>
+            </div>
+          </div>
+
+          <!-- Left / Foreground Layer: Pills + Overlapping Headline + Serif Sub + CTAs -->
+          <div class="hero-content reveal">
+            <div class="hero-pills">
+              <span class="hero-tag-pill">FULL STACK DEVELOPER</span>
+              <span class="hero-tag-pill">UI/UX DESIGN</span>
+              <span class="hero-tag-pill">WEBSITE DESIGN &amp; DEVELOPMENT</span>
+              <span class="hero-tag-pill">ANGULAR &amp; JAVASCRIPT</span>
+            </div>
+
+            <h1 class="hero-heading">
+              <span class="heading-outline">DESIGN THAT</span>
+              <span class="heading-solid">BUILDS BRANDS</span>
+            </h1>
+
+            <p class="hero-sub">
+              Hi, I'm <strong>KATHIRAVAN.V</strong> — I Craft Bold Visuals,
+              Seamless Digital Experiences, And Responsive Websites That Stand
+              Out, Connect, And Grow.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#contact" class="btn-magenta">
+                <span class="btn-circle-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
+                </span>
+                <span>Get A Free Consultation</span>
+              </a>
+
+              <a href="#work" class="btn-outline-pill">
+                <span class="btn-circle-icon dark" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
+                </span>
+                <span>View My Work</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Subtle Animated Scroll Cue -->
+        <a href="#about" class="scroll-cue" aria-label="Scroll down to explore">
+          <span class="scroll-mouse"><span class="scroll-wheel"></span></span>
+          <span class="scroll-cue-text">SCROLL</span>
+        </a>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- 2. CORE TECH MARQUEE STRIP                                          -->
+      <!-- =================================================================== -->
+      <section class="trust-section reveal" aria-label="Core Technologies">
+        <div class="container">
+          <h2 class="trust-heading">10+ Core Technologies &amp; Skills</h2>
+        </div>
+        <div class="logo-marquee-wrap">
+          <div class="logo-marquee-track">
+            <span class="logo-word">HTML5</span>
+            <span class="logo-word">CSS3</span>
+            <span class="logo-word">JavaScript</span>
+            <span class="logo-word">Bootstrap</span>
+            <span class="logo-word">Angular</span>
+            <span class="logo-word">Node.js</span>
+            <span class="logo-word">Java</span>
+            <span class="logo-word">DOT NET</span>
+            <span class="logo-word">MongoDB</span>
+            <span class="logo-word">NoSQL</span>
+            <span class="logo-word">Vercel</span>
+            <span class="logo-word">HTML5</span>
+            <span class="logo-word">CSS3</span>
+            <span class="logo-word">JavaScript</span>
+            <span class="logo-word">Bootstrap</span>
+            <span class="logo-word">Angular</span>
+            <span class="logo-word">Node.js</span>
+            <span class="logo-word">Java</span>
+            <span class="logo-word">DOT NET</span>
+            <span class="logo-word">MongoDB</span>
+            <span class="logo-word">NoSQL</span>
+            <span class="logo-word">Vercel</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- 3. WHO I AM — BENTO WITH WORKSPACE PHOTOS + MISSION / VISION        -->
+      <!-- =================================================================== -->
+      <section class="section-pad" id="about">
+        <div class="container">
+          <div class="split-header reveal">
+            <h2 class="section-title-xl">WHO I AM</h2>
+            <p class="split-desc">
+              I'm An Aspiring Frontend &amp; Full Stack Developer Focused On
+              Turning Ideas Into Impactful Digital Experiences. From Clean
+              Interfaces To Responsive Web Applications, I Build Products That
+              Communicate Clearly And Work Across Every Device.
+            </p>
+          </div>
+
+          <div class="who-bento">
+            <!-- Row 1 Left: Studio Workspace Photo 1 -->
+            <div class="who-card who-photo-card reveal">
+              <img src="Image/workspace-1.jpg" alt="Modern dark developer studio desk" class="who-photo-img" loading="lazy" />
+              <div class="who-photo-scrim"></div>
+              <div class="who-photo-caption">
+                <span class="mini-pill">BUILDING FOR THE REAL WORLD</span>
+                <h3>Clean Interfaces &amp; Responsive Layouts</h3>
+                <p>Strengthening JavaScript, HTML5, and CSS3 through practical projects.</p>
+              </div>
+            </div>
+
+            <!-- Row 1 Right: Vibrant Magenta Gradient Card (MY MISSION) -->
+            <div class="who-card gradient-magenta-card reveal">
+              <h3>MY MISSION</h3>
+              <p>
+                To Design Meaningful, Modern, And User-Focused Web Solutions
+                That Solve Real Problems And Deliver Fast, Intuitive Digital
+                Experiences.
+              </p>
+            </div>
+
+            <!-- Row 2 Left: Vibrant Magenta Gradient Card (MY VISION) -->
+            <div class="who-card gradient-magenta-card reveal">
+              <h3>MY VISION</h3>
+              <p>
+                To Become A Trusted Creative &amp; Full-Stack Partner For Teams
+                And Businesses By Delivering Web Experiences That Are Both
+                Beautiful And Strategic.
+              </p>
+            </div>
+
+            <!-- Row 2 Right: Studio Workspace Photo 2 + Goals -->
+            <div class="who-card who-photo-card reveal">
+              <img src="Image/workspace-2.jpg" alt="Dark creative agency workspace laptop" class="who-photo-img" loading="lazy" />
+              <div class="who-photo-scrim"></div>
+              <div class="who-photo-caption">
+                <span class="mini-pill">REMOTE &amp; ONSITE • REPLY &lt; 24H</span>
+                <h3>Junior Frontend Roles &amp; Freelance Web Projects</h3>
+                <p>Open to collaboration, interviews, and building real client solutions.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- 4. OUR SERVICES / SKILLS CAROUSEL (Matches Screenshot 4)            -->
+      <!-- =================================================================== -->
+      <section class="section-pad services-glow-section" id="services">
+        <div class="container">
+          <div class="services-topbar reveal">
+            <h2 class="section-title-xl">MY SKILLS</h2>
+            <div class="service-tabs" role="tablist" aria-label="Skill categories">
+              <button type="button" class="service-tab active" data-tab="frontend" role="tab" aria-selected="true">
+                <span class="tab-arrow">&rarr;</span> Frontend
+              </button>
+              <button type="button" class="service-tab" data-tab="backend" role="tab" aria-selected="false">
+                Backend
+              </button>
+              <button type="button" class="service-tab" data-tab="database" role="tab" aria-selected="false">
+                Database
+              </button>
+            </div>
+          </div>
+
+          <div class="services-body reveal">
+            <div class="services-left">
+              <h3 class="service-cat-title" id="serviceCatTitle">FRONTEND<br />&amp; UI DESIGN</h3>
+              <p class="service-cat-desc" id="serviceCatDesc">
+                We Build Strong Frontend Foundations And Responsive Interfaces That
+                Tell Your Story And Leave A Lasting Impression.
+              </p>
+
+              <div class="carousel-arrows">
+                <button type="button" class="circle-nav-btn" id="servicePrev" aria-label="Previous card">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="19" y1="12" x2="5" y2="12"></line>
+                    <polyline points="12 19 5 12 12 5"></polyline>
+                  </svg>
+                </button>
+                <button type="button" class="circle-nav-btn" id="serviceNext" aria-label="Next card">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="services-cards-viewport">
+              <div class="services-cards-track" id="servicesTrack"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- 5. WHY CHOOSE ME (Exact Screenshot 5 6-Card Grid)                   -->
+      <!-- =================================================================== -->
+      <section class="section-pad" id="why-me">
+        <div class="container">
+          <div class="split-header reveal">
+            <h2 class="section-title-xl">WHY CHOOSE ME</h2>
+            <p class="split-desc">
+              I Don't Just Design, I Solve Problems Through Creativity &amp; Clean Code.
+            </p>
+          </div>
+
+          <div class="why-grid">
+            <article class="why-card reveal">
+              <div class="check-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </div>
+              <h3>Curious<br />Mindset</h3>
+              <p>Unpacking how interfaces work under the hood and finding clean, elegant web solutions.</p>
+            </article>
+
+            <article class="why-card reveal">
+              <div class="check-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </div>
+              <h3>Clean, Modern<br />Aesthetics</h3>
+              <p>Fluid Flexbox &amp; Grid layouts that scale seamlessly from mobile viewports to wide desktops.</p>
+            </article>
+
+            <article class="why-card reveal">
+              <div class="check-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </div>
+              <h3>User-Focused<br />Approach</h3>
+              <p>Prioritizing tangible, tested user flows and accessible forms that solve real problems.</p>
+            </article>
+
+            <article class="why-card reveal">
+              <div class="check-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </div>
+              <h3>Fast Turnaround<br />Time</h3>
+              <p>Focused execution from concept to live Vercel deployment with responsive replies under 24 hours.</p>
+            </article>
+
+            <article class="why-card reveal">
+              <div class="check-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </div>
+              <h3>Transparent<br />Communication</h3>
+              <p>Clear updates across email, WhatsApp, LinkedIn, and phone throughout every project.</p>
+            </article>
+
+            <article class="why-card reveal">
+              <div class="check-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </div>
+              <h3>Scalable Web<br />Solutions</h3>
+              <p>Continuous daily growth across JavaScript ES6+, Angular, Node.js, and MongoDB.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- 6. OUR WORK SPEAKS FOR ITSELF (Exact Screenshot 6 3-Column Tiles)   -->
+      <!-- =================================================================== -->
+      <section class="section-pad work-section" id="work">
+        <div class="container">
+          <div class="center-header reveal">
+            <h2 class="section-title-xl">MY WORK SPEAKS FOR ITSELF</h2>
+            <p class="center-sub">
+              Explore A Selection Of Projects Where Design Meets Purpose. Each
+              Project Is Crafted To Align With Real Goals And Users.
+            </p>
+          </div>
+        </div>
+
+        <div class="work-showcase-grid reveal">
+          <!-- Tile 1: STB RECHARGE -->
+          <article class="work-tile work-tile-stb">
+            <div class="work-tile-bg">
+              <div class="tile-mock-preview">
+                <span>Subscriber ID: #STB-88421</span>
+                <strong>HD Premium Pack • Active</strong>
+              </div>
+            </div>
+            <div class="work-tile-overlay">
+              <span class="tile-cat">Web Application Concept • In Development</span>
+              <h3 class="tile-title">STB RECHARGE</h3>
+              <p class="tile-tech">HTML5 • CSS3 • JavaScript • Web UI • Vercel</p>
+              <button type="button" class="btn-magenta btn-sm open-project-modal" data-project="stb">
+                <span class="btn-circle-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
+                </span>
+                <span>See Project</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Tile 2: MODERN LANDING PAGE -->
+          <article class="work-tile work-tile-landing">
+            <div class="work-tile-bg">
+              <div class="tile-mock-preview">
+                <span>Next Generation SaaS UI</span>
+                <strong>Elevate Your Digital Experience</strong>
+              </div>
+            </div>
+            <div class="work-tile-overlay">
+              <span class="tile-cat">Frontend Interface Concept • Practice Build</span>
+              <h3 class="tile-title">MODERN LANDING</h3>
+              <p class="tile-tech">HTML5 • CSS3 • Responsive Design • Vanilla JS</p>
+              <button type="button" class="btn-magenta btn-sm open-project-modal" data-project="landing">
+                <span class="btn-circle-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
+                </span>
+                <span>See Project</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Tile 3: GITHUB ARCHIVE -->
+          <article class="work-tile work-tile-github">
+            <div class="work-tile-bg">
+              <div class="tile-mock-preview">
+                <span>github.com/Kathiravan-4344</span>
+                <strong>Source Code &amp; Practice Builds</strong>
+              </div>
+            </div>
+            <div class="work-tile-overlay">
+              <span class="tile-cat">Open Source • Continuous Learning</span>
+              <h3 class="tile-title">GITHUB ARCHIVE</h3>
+              <p class="tile-tech">Angular • Bootstrap • JavaScript • Node.js</p>
+              <a
+                href="https://github.com/Kathiravan-4344"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-magenta btn-sm"
+              >
+                <span class="btn-circle-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
+                </span>
+                <span>See Project</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- 7. OUR PROCESS (Exact Screenshot 7: 01-05 + Matching 3D Cross)      -->
+      <!-- =================================================================== -->
+      <section class="section-pad process-glow-section" id="process">
+        <div class="container">
+          <h2 class="section-title-xl process-heading reveal">OUR PROCESS</h2>
+
+          <div class="process-grid">
+            <div class="process-steps reveal">
+              <div class="process-row">
+                <span class="step-num">01.</span>
+                <div class="step-info">
+                  <h3>DISCOVERY</h3>
+                  <p>Understanding Your Brand, Goals, And Target Audience.</p>
+                </div>
+              </div>
+
+              <div class="process-row">
+                <span class="step-num">02.</span>
+                <div class="step-info">
+                  <h3>STRATEGY</h3>
+                  <p>Defining The Design Direction, Layout Structure, And User Experience.</p>
+                </div>
+              </div>
+
+              <div class="process-row">
+                <span class="step-num">03.</span>
+                <div class="step-info">
+                  <h3>DESIGN</h3>
+                  <p>Creating Visually Powerful And Functional Web Interfaces.</p>
+                </div>
+              </div>
+
+              <div class="process-row">
+                <span class="step-num">04.</span>
+                <div class="step-info">
+                  <h3>FEEDBACK</h3>
+                  <p>Testing Across Devices And Refining Details Based On Your Input.</p>
+                </div>
+              </div>
+
+              <div class="process-row">
+                <span class="step-num">05.</span>
+                <div class="step-info">
+                  <h3>DELIVERY</h3>
+                  <p>Shipping Final Production Code Ready For Real Users On Vercel.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Side: Large Matching Hollow 3D Chrome-Glass Cross -->
+            <div class="process-visual reveal" aria-hidden="true">
+              <svg class="process-cross-3d" viewBox="0 0 280 280" fill="none">
+                <defs>
+                  <linearGradient id="procRim" x1="20" y1="20" x2="260" y2="260" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#FFFFFF" />
+                    <stop offset="30%" stop-color="#E9D5FF" />
+                    <stop offset="60%" stop-color="#6B21A8" />
+                    <stop offset="100%" stop-color="#FAF5FF" />
+                  </linearGradient>
+                  <radialGradient id="procGlow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="rgba(217,43,255,0.45)" />
+                    <stop offset="100%" stop-color="rgba(217,43,255,0)" />
+                  </radialGradient>
+                </defs>
+                <circle cx="140" cy="140" r="130" fill="url(#procGlow)" />
+                <path
+                  d="M56 28 L100 72 C124 96 156 96 180 72 L224 28 L252 56 L208 100 C184 124 184 156 208 180 L252 224 L224 252 L180 208 C156 184 124 184 100 208 L56 252 L28 224 L72 180 C96 156 96 124 72 100 L28 56 Z"
+                  transform="translate(8, 10)"
+                  fill="rgba(18, 3, 28, 0.85)"
+                  stroke="rgba(192, 132, 252, 0.45)"
+                  stroke-width="3"
+                />
+                <path
+                  d="M56 28 L100 72 C124 96 156 96 180 72 L224 28 L252 56 L208 100 C184 124 184 156 208 180 L252 224 L224 252 L180 208 C156 184 124 184 100 208 L56 252 L28 224 L72 180 C96 156 96 124 72 100 L28 56 Z"
+                  fill="rgba(35, 6, 54, 0.42)"
+                  stroke="url(#procRim)"
+                  stroke-width="6"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M64 56 L104 96 C126 116 154 116 176 96 L216 56 L224 64 L184 104 C164 126 164 154 184 176 L224 216 L216 224 L176 184 C154 164 126 164 104 184 L64 224 L56 216 L96 176 C116 154 116 126 96 104 L56 64 Z"
+                  fill="rgba(12, 2, 20, 0.65)"
+                  stroke="rgba(255, 255, 255, 0.25)"
+                  stroke-width="2"
+                />
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- 8. WHAT YOU CAN EXPECT (Exact Screenshot 8 Magenta Card Carousel)   -->
+      <!-- =================================================================== -->
+      <section class="section-pad" id="highlights">
+        <div class="container">
+          <div class="center-header reveal">
+            <h2 class="section-title-xl">WHAT YOU CAN EXPECT</h2>
+          </div>
+
+          <div class="testimonials-track reveal" id="highlightsTrack">
+            <article class="quote-card">
+              <div class="quote-mark" aria-hidden="true">&ldquo;</div>
+              <p class="quote-text">
+                Clean, Semantic HTML5 &amp; Modern CSS Layouts Engineered For Fast
+                Loading And Seamless Mobile-To-Desktop Responsiveness.
+              </p>
+              <div class="quote-footer">
+                <span class="quality-tag">100% Responsive UI</span>
+                <div class="quote-author">
+                  <img src="Image/kathiravan.png" alt="Kathiravan V" />
+                  <div>
+                    <span class="author-role">FRONTEND FOCUS</span>
+                    <strong class="author-name">CLEAN CODE CRAFT</strong>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="quote-card active">
+              <div class="quote-mark" aria-hidden="true">&ldquo;</div>
+              <p class="quote-text">
+                Every Interface Is Crafted With Clear Visual Hierarchy,
+                Accessible Forms, And Practical User Flows Built To Perform.
+              </p>
+              <div class="quote-footer">
+                <span class="quality-tag">Practical Projects</span>
+                <div class="quote-author">
+                  <img src="Image/kathiravan.png" alt="Kathiravan V" />
+                  <div>
+                    <span class="author-role">FULL STACK DEVELOPER</span>
+                    <strong class="author-name">KATHIRAVAN V</strong>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="quote-card">
+              <div class="quote-mark" aria-hidden="true">&ldquo;</div>
+              <p class="quote-text">
+                Reliable Communication, Open To Remote &amp; Onsite Roles, And
+                Committed To Delivering Polished Work With Under-24h Reply Time.
+              </p>
+              <div class="quote-footer">
+                <span class="quality-tag">Reply Under 24h</span>
+                <div class="quote-author">
+                  <img src="Image/kathiravan.png" alt="Kathiravan V" />
+                  <div>
+                    <span class="author-role">FREELANCE &amp; JUNIOR ROLES</span>
+                    <strong class="author-name">DIRECT COLLABORATION</strong>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="carousel-controls reveal">
+            <button type="button" class="circle-nav-btn magenta-outline" id="quotePrev" aria-label="Previous highlight">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+              </svg>
+            </button>
+            <div class="carousel-dots" id="quoteDots">
+              <span class="c-dot"></span>
+              <span class="c-dot active"></span>
+              <span class="c-dot"></span>
+            </div>
+            <button type="button" class="circle-nav-btn magenta-outline" id="quoteNext" aria-label="Next highlight">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- 9. HAVE A PROJECT IN MIND? (Exact Screenshot 9 CTA + All Contacts)  -->
+      <!-- =================================================================== -->
+      <section class="section-pad cta-final-section" id="contact">
+        <div class="container cta-final-inner reveal">
+          <h2 class="cta-final-heading">
+            HAVE A <span class="soft-magenta">PROJECT IN MIND?</span>
+          </h2>
+          <p class="cta-final-sub">LET'S BUILD SOMETHING REMARKABLE</p>
+          <p class="cta-final-tags">
+            WEB DESIGN &bull; UI/UX &bull; FULL STACK &bull; DIGITAL EXPERIENCES
+          </p>
+
+          <a
+            href="mailto:kathiravan.v.141@gmail.com?subject=Project%20Inquiry%20-%20Kathiravan%20V."
+            class="availability-gradient-pill"
+          >
+            Available For Freelance Projects
+          </a>
+
+          <div class="contact-links-panel">
+            <div class="contact-direct-row">
+              <a
+                href="mailto:kathiravan.v.141@gmail.com?subject=Project%20Inquiry%20-%20Kathiravan%20V."
+                class="btn-magenta"
+              >
+                <span class="btn-circle-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                    <polyline points="22,6 12,13 2,6"></polyline>
+                  </svg>
+                </span>
+                <span>Email Me</span>
+              </a>
+
+              <button
+                type="button"
+                class="btn-outline-pill"
+                id="copyEmailBtn"
+                data-email="kathiravan.v.141@gmail.com"
+              >
+                <span class="btn-circle-icon dark" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                </span>
+                <span id="copyBtnText">Copy Email</span>
+              </button>
+            </div>
+
+            <div class="social-pill-row">
+              <a href="https://wa.me/919080864542" target="_blank" rel="noopener noreferrer" class="social-glass-pill">WhatsApp</a>
+              <a href="https://www.linkedin.com/in/kathiravan-v" target="_blank" rel="noopener noreferrer" class="social-glass-pill">LinkedIn</a>
+              <a href="https://github.com/Kathiravan-4344" target="_blank" rel="noopener noreferrer" class="social-glass-pill">GitHub</a>
+              <a href="https://www.instagram.com/black._.heart._.141?vrfl=MTVwY2xrYnl4YTlmcw%3D%3D" target="_blank" rel="noopener noreferrer" class="social-glass-pill">Instagram</a>
+              <a href="tel:+919080864542" class="social-glass-pill" aria-label="Call Kathiravan">Contact</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- FOOTER                                                                -->
+    <!-- ===================================================================== -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <img src="Image/favicon.svg" alt="KATHIRAVAN.V Symbol" class="footer-logo" />
+          <div>
+            <strong>KATHIRAVAN.V</strong>
+            <span>FULL STACK DEVELOPER | Building modern, responsive web applications.</span>
+          </div>
+        </div>
+
+        <div class="footer-links">
+          <a href="#hero">Home</a>
+          <a href="#about">About</a>
+          <a href="#services">Services</a>
+          <a href="#work">Projects</a>
+          <a href="#contact">Contact</a>
+        </div>
+
+        <p class="footer-copy">
+          Designed &amp; Built by <strong>KATHIRAVAN.V</strong> &bull; &copy; <span id="currentYear">2026</span> All rights reserved.
+        </p>
+      </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <button type="button" class="back-to-top" id="backToTop" aria-label="Back to top">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+        <polyline points="18 15 12 9 6 15"></polyline>
+      </svg>
+    </button>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toastNotification" role="alert" aria-live="polite">
+      <span id="toastMessage">Email copied to clipboard!</span>
+    </div>
+
+    <!-- Project Detail Modal -->
+    <div class="modal-backdrop" id="projectModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-card">
+        <div class="modal-head">
+          <div>
+            <span class="modal-kicker" id="modalKicker">WEB APPLICATION CONCEPT</span>
+            <h3 id="modalTitle">STB RECHARGE</h3>
+          </div>
+          <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Close modal">&times;</button>
+        </div>
+        <div class="modal-body">
+          <p class="modal-desc" id="modalDesc"></p>
+          <div class="modal-tags" id="modalTags"></div>
+        </div>
+        <div class="modal-foot">
+          <a href="#" target="_blank" rel="noopener noreferrer" class="btn-magenta btn-sm" id="modalLiveLink">
+            <span class="btn-circle-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </span>
+            <span id="modalLiveText">Live Demo</span>
+          </a>
+          <a href="https://github.com/Kathiravan-4344" target="_blank" rel="noopener noreferrer" class="btn-outline-pill btn-sm" id="modalRepoLink">
+            <span>View on GitHub</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
